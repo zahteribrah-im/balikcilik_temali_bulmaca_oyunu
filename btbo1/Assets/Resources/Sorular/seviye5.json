@@ -1,0 +1,32 @@
+{
+  "zorlukAdi": "Seviye 5 - Çok Zor (Efsanevi)",
+  "odulPuan": 75,
+  "cezaPuan": 25,
+  "sorular": [
+    {
+      "soru": "Nobel Ödülü'nü iki farklı bilim dalında (Fizik ve Kimya) kazanan ilk bilim insanı kimdir?",
+      "siklar": ["Albert Einstein", "Marie Curie", "Linus Pauling", "Richard Feynman"],
+      "dogruIndeks": 1
+    },
+    {
+      "soru": "Sağlıklı bir insanın vücut hücrelerinde kaç çift kromozom bulunur?",
+      "siklar": ["21", "22", "23", "24"],
+      "dogruIndeks": 2
+    },
+    {
+      "soru": "Antik Dünyanın Yedi Harikası'ndan günümüze kadar ayakta kalabilen tek yapı hangisidir?",
+      "siklar": ["Babil'in Asma Bahçeleri", "Artemis Tapınağı", "Keops Piramidi", "İskenderiye Feneri"],
+      "dogruIndeks": 2
+    },
+    {
+      "soru": "Dünya atmosferinde hacimce en fazla bulunan gaz hangisidir?",
+      "siklar": ["Oksijen", "Karbondioksit", "Argon", "Azot"],
+      "dogruIndeks": 3
+    },
+    {
+      "soru": "Modern bilgisayar biliminin temellerini atan 'Turing Makinesi' kavramını ortaya koyan matematikçi kimdir?",
+      "siklar": ["John von Neumann", "Claude Shannon", "Alan Turing", "Ada Lovelace"],
+      "dogruIndeks": 2
+    }
+  ]
+}

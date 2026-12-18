@@ -1,0 +1,32 @@
+{
+  "zorlukAdi": "Seviye 1 - Çok Kolay (Yaygın)",
+  "odulPuan": 10,
+  "cezaPuan": 5,
+  "sorular": [
+    {
+      "soru": "Türkiye'nin başkenti neresidir?",
+      "siklar": ["İstanbul", "Ankara", "İzmir", "Bursa"],
+      "dogruIndeks": 1
+    },
+    {
+      "soru": "Bir haftada kaç gün vardır?",
+      "siklar": ["5", "6", "7", "8"],
+      "dogruIndeks": 2
+    },
+    {
+      "soru": "Güneş hangi yönden doğar?",
+      "siklar": ["Doğu", "Batı", "Kuzey", "Güney"],
+      "dogruIndeks": 0
+    },
+    {
+      "soru": "Türkiye Cumhuriyeti hangi yılda ilan edilmiştir?",
+      "siklar": ["1919", "1920", "1923", "1928"],
+      "dogruIndeks": 2
+    },
+    {
+      "soru": "Su, deniz seviyesinde kaç santigrat derecede kaynar?",
+      "siklar": ["50 °C", "80 °C", "100 °C", "120 °C"],
+      "dogruIndeks": 2
+    }
+  ]
+}
