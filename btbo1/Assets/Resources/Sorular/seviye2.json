@@ -1,0 +1,32 @@
+{
+  "zorlukAdi": "Seviye 2 - Kolay (Sıra Dışı)",
+  "odulPuan": 20,
+  "cezaPuan": 10,
+  "sorular": [
+    {
+      "soru": "Türkiye'nin en yüksek dağı hangisidir?",
+      "siklar": ["Erciyes Dağı", "Uludağ", "Kaçkar Dağı", "Ağrı Dağı"],
+      "dogruIndeks": 3
+    },
+    {
+      "soru": "Dünya'nın doğal uydusunun adı nedir?",
+      "siklar": ["Mars", "Ay", "Venüs", "Titan"],
+      "dogruIndeks": 1
+    },
+    {
+      "soru": "İstiklal Marşı'mızın yazarı kimdir?",
+      "siklar": ["Mehmet Akif Ersoy", "Namık Kemal", "Yahya Kemal Beyatlı", "Tevfik Fikret"],
+      "dogruIndeks": 0
+    },
+    {
+      "soru": "Yüzölçümü bakımından Dünya'nın en büyük okyanusu hangisidir?",
+      "siklar": ["Atlas Okyanusu", "Hint Okyanusu", "Büyük (Pasifik) Okyanus", "Arktik Okyanusu"],
+      "dogruIndeks": 2
+    },
+    {
+      "soru": "İnsan vücudundaki en büyük iç organ hangisidir?",
+      "siklar": ["Kalp", "Mide", "Karaciğer", "Böbrek"],
+      "dogruIndeks": 2
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "zorlukAdi": "Seviye 4 - Zor (Epik)",
+  "odulPuan": 50,
+  "cezaPuan": 20,
+  "sorular": [
+    {
+      "soru": "Kan dolaşım sistemini bilimsel olarak ilk kez doğru açıklayan bilim insanı kimdir?",
+      "siklar": ["Louis Pasteur", "William Harvey", "Galen", "Robert Koch"],
+      "dogruIndeks": 1
+    },
+    {
+      "soru": "UNESCO Dünya Mirası Listesi'nde yer alan Göbeklitepe hangi ilimizdedir?",
+      "siklar": ["Mardin", "Gaziantep", "Adıyaman", "Şanlıurfa"],
+      "dogruIndeks": 3
+    },
+    {
+      "soru": "Işığın boşluktaki hızı yaklaşık saniyede kaç kilometredir?",
+      "siklar": ["150.000 km", "300.000 km", "450.000 km", "600.000 km"],
+      "dogruIndeks": 1
+    },
+    {
+      "soru": "Osmanlı Devleti'nde ilk Türk matbaasını kuran kişi kimdir?",
+      "siklar": ["Katip Çelebi", "Hezarfen Ahmet Çelebi", "İbrahim Müteferrika", "Piri Reis"],
+      "dogruIndeks": 2
+    },
+    {
+      "soru": "Dünya'nın bilinen en derin noktası olan Mariana Çukuru hangi okyanustadır?",
+      "siklar": ["Atlas Okyanusu", "Hint Okyanusu", "Pasifik Okyanusu", "Güney Okyanusu"],
+      "dogruIndeks": 2
+    }
+  ]
+}

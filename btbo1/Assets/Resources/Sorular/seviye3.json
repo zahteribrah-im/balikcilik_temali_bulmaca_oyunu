@@ -1,0 +1,32 @@
+{
+  "zorlukAdi": "Seviye 3 - Orta (Nadir)",
+  "odulPuan": 35,
+  "cezaPuan": 15,
+  "sorular": [
+    {
+      "soru": "Periyodik tabloda 'Au' sembolü hangi elementi temsil eder?",
+      "siklar": ["Gümüş", "Bakır", "Altın", "Demir"],
+      "dogruIndeks": 2
+    },
+    {
+      "soru": "'Mona Lisa' tablosu hangi ünlü ressama aittir?",
+      "siklar": ["Michelangelo", "Leonardo da Vinci", "Pablo Picasso", "Vincent van Gogh"],
+      "dogruIndeks": 1
+    },
+    {
+      "soru": "Türkiye sınırları içindeki en uzun akarsu hangisidir?",
+      "siklar": ["Fırat", "Sakarya", "Kızılırmak", "Yeşilırmak"],
+      "dogruIndeks": 2
+    },
+    {
+      "soru": "Güneş sisteminde Güneş'e en yakın gezegen hangisidir?",
+      "siklar": ["Venüs", "Mars", "Merkür", "Jüpiter"],
+      "dogruIndeks": 2
+    },
+    {
+      "soru": "Telefonun icadıyla tanınan bilim insanı kimdir?",
+      "siklar": ["Thomas Edison", "Nikola Tesla", "Alexander Graham Bell", "Isaac Newton"],
+      "dogruIndeks": 2
+    }
+  ]
+}
