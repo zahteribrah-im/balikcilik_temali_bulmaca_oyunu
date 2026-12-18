@@ -1148,6 +1148,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1430904393}
   - component: {fileID: 1430904394}
+  - component: {fileID: 1850000065}
   m_Layer: 0
   m_Name: olta_tutma
   m_TagString: Untagged
@@ -1169,8 +1170,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1623216683}
-  - {fileID: 1850000003}
-  - {fileID: 1850000006}
+  - {fileID: 1850000063}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!95 &1430904394
@@ -1195,6 +1195,28 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &1850000065
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1430904392}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b3e7b53b410c159cbdf518b01806d21, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::soruSistemi
+  ipUcu: {fileID: 1850000063}
+  ip: {fileID: 1850000003}
+  balik: {fileID: 1850000006}
+  sekilYoneticisi: {fileID: 1850000007}
+  beklemeSuresi: 1.4
+  cekmeSuresi: 0.9
+  suAltiIpUzunlugu: 4.2
+  suUstuIpUzunlugu: 2.2
+  oltaCekmeAcisi: 12
+  puan: 0
 --- !u!1 &1580024858
 GameObject:
   m_ObjectHideFlags: 0
@@ -1376,10 +1398,42 @@ Transform:
   m_LocalPosition: {x: 0.9, y: 1.07, z: 0}
   m_LocalScale: {x: 0.08, y: 2.8, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 1850000033}
+  m_Children: []
   m_Father: {fileID: 1430904393}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: -40}
+--- !u!1 &1850000061
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1850000063}
+  m_Layer: 0
+  m_Name: ip_ucu
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1850000063
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1850000061}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 1.8, y: 2.14, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1850000003}
+  - {fileID: 1850000006}
+  m_Father: {fileID: 1430904393}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1850000001
 GameObject:
   m_ObjectHideFlags: 0
@@ -1466,11 +1520,11 @@ Transform:
   m_GameObject: {fileID: 1850000001}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1.8, y: 0.14, z: 0}
-  m_LocalScale: {x: 0.03, y: 4, z: 1}
+  m_LocalPosition: {x: 0, y: -2.1, z: 0}
+  m_LocalScale: {x: 0.03, y: 4.2, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1430904393}
+  m_Father: {fileID: 1850000063}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1850000004
 GameObject:
@@ -1498,15 +1552,16 @@ Transform:
   m_GameObject: {fileID: 1850000004}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1.8, y: -1.86, z: 0}
+  m_LocalPosition: {x: 0, y: -4.2, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1850000013}
   - {fileID: 1850000023}
+  - {fileID: 1850000033}
   - {fileID: 1850000043}
   - {fileID: 1850000053}
-  m_Father: {fileID: 1430904393}
+  m_Father: {fileID: 1850000063}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1850000007
 MonoBehaviour:
@@ -1795,12 +1850,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1850000031}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: 0.3420201, w: 0.9396927}
-  m_LocalPosition: {x: 32.1601, y: -0.5950006, z: 0}
-  m_LocalScale: {x: 0.31565696, y: 0.2267084, z: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 0.38, y: 0.38, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1623216683}
+  m_Father: {fileID: 1850000006}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1850000041
 GameObject:
