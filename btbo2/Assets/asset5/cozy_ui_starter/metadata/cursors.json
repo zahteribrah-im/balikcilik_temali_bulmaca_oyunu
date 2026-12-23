@@ -1,0 +1,13 @@
+{
+ "hotspot_format": "[x, y] in the 16x16 image",
+ "cursors": {
+  "arrow": [
+   1,
+   1
+  ],
+  "pointer": [
+   5,
+   1
+  ]
+ }
+}
