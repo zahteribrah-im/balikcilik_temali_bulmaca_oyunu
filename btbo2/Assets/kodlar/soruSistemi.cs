@@ -72,6 +72,9 @@ public class soruSistemi : MonoBehaviour
     // Soru Paneli UI Elemanlari
     private GameObject soruPanel;
     private Image zorlukBandImage;
+    private Image soruBalikIkonImage;
+    private Sprite[] soruBalikSpritelari = new Sprite[5];
+    private bool cozySoruTemasiVar = false;
     private Text zorlukText;
     private Text odulText;
     private Text soruText;
@@ -82,20 +85,20 @@ public class soruSistemi : MonoBehaviour
 
     private readonly Color[] zorlukRenkleri = new Color[]
     {
-        new Color(0.90f, 0.45f, 0.12f, 1f), // Seviye 1 - Turuncu (kare)
-        new Color(0.85f, 0.22f, 0.28f, 1f), // Seviye 2 - Kirmizi (ucgen)
-        new Color(0.82f, 0.65f, 0.08f, 1f), // Seviye 3 - Sari (daire)
-        new Color(0.55f, 0.25f, 0.85f, 1f), // Seviye 4 - Mor (oval)
-        new Color(0.15f, 0.68f, 0.32f, 1f)  // Seviye 5 - Yesil (eskenar)
+        new Color(0.90f, 0.48f, 0.18f, 1f), // Seviye 1 - Turuncu Balik
+        new Color(0.85f, 0.22f, 0.26f, 1f), // Seviye 2 - Kirmizi Balik
+        new Color(0.88f, 0.68f, 0.10f, 1f), // Seviye 3 - Altin Balik
+        new Color(0.24f, 0.56f, 0.88f, 1f), // Seviye 4 - Mavi Balik
+        new Color(0.18f, 0.68f, 0.34f, 1f)  // Seviye 5 - Zumrut Balik
     };
 
     private readonly string[] balikAdlari = new string[]
     {
-        "Turuncu Kare Balık",
-        "Kırmızı Üçgen Balık",
-        "Sarı Daire Balık",
-        "Mor Oval Balık",
-        "Yeşil Eşkenar Balık"
+        "Turuncu Balık",
+        "Kırmızı Balık",
+        "Altın Balık",
+        "Mavi Balık",
+        "Zümrüt Balık"
     };
 
     void Start()
@@ -106,6 +109,7 @@ public class soruSistemi : MonoBehaviour
 
         JsonSorulariYukle();
         ArayuzuOlustur();
+        BalikGorselleriniAyarla();
         PuanGuncelle();
         envanter = FindFirstObjectByType<EnvanterVePara>();
 
@@ -258,6 +262,28 @@ public class soruSistemi : MonoBehaviour
                 sekilYoneticisi.HepsiniGizle();
 
             yield return StartCoroutine(OltaHareketEt(oltaCekmeAcisi, hazirOltaAcisi, suUstuIpUzunlugu, hazirIpUzunlugu, hareketSuresi));
+        }
+    }
+
+    void BalikGorselleriniAyarla()
+    {
+        if (sekilYoneticisi == null || sekilYoneticisi.sekiller == null)
+            return;
+
+        for (int i = 0; i < sekilYoneticisi.sekiller.Length && i < soruBalikSpritelari.Length; i++)
+        {
+            if (sekilYoneticisi.sekiller[i] == null || soruBalikSpritelari[i] == null)
+                continue;
+
+            SpriteRenderer sr = sekilYoneticisi.sekiller[i].GetComponent<SpriteRenderer>();
+            if (sr != null)
+            {
+                sr.sprite = soruBalikSpritelari[i];
+                sr.color = Color.white;
+            }
+
+            sekilYoneticisi.sekiller[i].transform.localRotation = Quaternion.identity;
+            sekilYoneticisi.sekiller[i].transform.localScale = new Vector3(2.2f, 2.2f, 1f);
         }
     }
 
@@ -421,17 +447,24 @@ public class soruSistemi : MonoBehaviour
         int rastgeleSoruIndeks = UnityEngine.Random.Range(0, aktifSeviye.sorular.Length);
         aktifSoru = aktifSeviye.sorular[rastgeleSoruIndeks];
 
-        zorlukBandImage.color = zorlukRenkleri[guvenliIndeks];
+        zorlukBandImage.color = cozySoruTemasiVar ? Color.white : zorlukRenkleri[guvenliIndeks];
         zorlukText.text = aktifSeviye.zorlukAdi + "  (" + balikAdlari[guvenliIndeks] + ")";
         odulText.text = "Doğru: +" + aktifSeviye.odulPuan + " Puan   |   Yanlış: -" + aktifSeviye.cezaPuan + " Puan";
         soruText.text = aktifSoru.soru;
         sonucText.text = "";
 
+        if (soruBalikIkonImage != null && soruBalikSpritelari[guvenliIndeks] != null)
+        {
+            soruBalikIkonImage.sprite = soruBalikSpritelari[guvenliIndeks];
+            soruBalikIkonImage.enabled = true;
+        }
+
+        Color normalButonRengi = cozySoruTemasiVar ? Color.white : new Color(0.18f, 0.24f, 0.34f, 1f);
         string[] harfler = { "A) ", "B) ", "C) ", "D) " };
         for (int i = 0; i < 4; i++)
         {
             sikMetinleri[i].text = harfler[i] + aktifSoru.siklar[i];
-            sikResimleri[i].color = new Color(0.18f, 0.24f, 0.34f, 1f);
+            sikResimleri[i].color = normalButonRengi;
             sikButonlari[i].interactable = true;
         }
 
@@ -448,14 +481,19 @@ public class soruSistemi : MonoBehaviour
         for (int i = 0; i < 4; i++)
             sikButonlari[i].interactable = false;
 
+        Color dogruButonRengi = cozySoruTemasiVar ? new Color(0.55f, 0.95f, 0.62f, 1f) : new Color(0.16f, 0.62f, 0.30f, 1f);
+        Color yanlisButonRengi = cozySoruTemasiVar ? new Color(1f, 0.56f, 0.56f, 1f) : new Color(0.78f, 0.20f, 0.22f, 1f);
+        Color dogruYaziRengi = cozySoruTemasiVar ? new Color(0.10f, 0.45f, 0.16f, 1f) : new Color(0.35f, 0.95f, 0.45f, 1f);
+        Color yanlisYaziRengi = cozySoruTemasiVar ? new Color(0.72f, 0.14f, 0.14f, 1f) : new Color(1f, 0.45f, 0.45f, 1f);
+
         if (secilenSik == aktifSoru.dogruIndeks)
         {
             puan += aktifSeviye.odulPuan;
             if (envanter != null)
                 envanter.BalikEkle(aktifSeviyeIndeks, 1);
 
-            sikResimleri[secilenSik].color = new Color(0.16f, 0.62f, 0.30f, 1f);
-            sonucText.color = new Color(0.35f, 0.95f, 0.45f, 1f);
+            sikResimleri[secilenSik].color = dogruButonRengi;
+            sonucText.color = dogruYaziRengi;
             sonucText.text = "Doğru Cevap! +" + aktifSeviye.odulPuan + " Puan ve balık kazandın!";
         }
         else
@@ -463,9 +501,9 @@ public class soruSistemi : MonoBehaviour
             if (sekilYoneticisi != null)
                 sekilYoneticisi.HepsiniGizle();
 
-            sikResimleri[secilenSik].color = new Color(0.78f, 0.20f, 0.22f, 1f);
-            sikResimleri[aktifSoru.dogruIndeks].color = new Color(0.16f, 0.62f, 0.30f, 1f);
-            sonucText.color = new Color(1f, 0.45f, 0.45f, 1f);
+            sikResimleri[secilenSik].color = yanlisButonRengi;
+            sikResimleri[aktifSoru.dogruIndeks].color = dogruButonRengi;
+            sonucText.color = yanlisYaziRengi;
 
             if (puan <= 0)
             {
@@ -608,30 +646,55 @@ public class soruSistemi : MonoBehaviour
 
         miniGamePanel.SetActive(false);
 
-        // --- 5. SORU PANELI (YUKSEK COZUNURLUKLU, ORANSAL ANCHOR YAPILI) ---
-        soruPanel = PanelOlustur("SoruPanel", canvasObj.transform, new Color(0.08f, 0.12f, 0.20f, 0.96f));
-        AnchorAyarla(soruPanel.GetComponent<RectTransform>(), 0.44f, 0.08f, 0.97f, 0.87f);
+        // --- 5. SORU PANELI (ASSET2 COZY UI + ASSET1 BALIK IKONU) ---
+        Sprite soruPanelSprite = Resources.Load<Sprite>("SoruUI/panel_frame");
+        Sprite baslikBantSprite = Resources.Load<Sprite>("SoruUI/title_plate");
+        Sprite soruKutuSprite = Resources.Load<Sprite>("SoruUI/panel_inset");
+        Sprite sikButonSprite = Resources.Load<Sprite>("SoruUI/sik_buton");
+        Sprite slotSprite = Resources.Load<Sprite>("SoruUI/slot_normal");
+        for (int i = 0; i < 5; i++)
+            soruBalikSpritelari[i] = Resources.Load<Sprite>("SoruUI/balik_" + i);
 
-        // Zorluk seviyesi ust bandi
-        GameObject bandObj = PanelOlustur("ZorlukBandi", soruPanel.transform, zorlukRenkleri[0]);
+        cozySoruTemasiVar = soruPanelSprite != null;
+        Color koyuYaziRengi = cozySoruTemasiVar ? new Color(0.20f, 0.12f, 0.07f, 1f) : Color.white;
+        Color odulYaziRengi = cozySoruTemasiVar ? new Color(0.46f, 0.24f, 0.06f, 1f) : new Color(1f, 0.88f, 0.40f, 1f);
+
+        soruPanel = PanelOlustur("SoruPanel", canvasObj.transform, cozySoruTemasiVar ? Color.white : new Color(0.08f, 0.12f, 0.20f, 0.96f), soruPanelSprite, 0.35f);
+        AnchorAyarla(soruPanel.GetComponent<RectTransform>(), 0.44f, 0.07f, 0.97f, 0.87f);
+
+        // Zorluk seviyesi ust bandi (title_plate.png)
+        GameObject bandObj = PanelOlustur("ZorlukBandi", soruPanel.transform, cozySoruTemasiVar ? Color.white : zorlukRenkleri[0], baslikBantSprite, 0.45f);
         zorlukBandImage = bandObj.GetComponent<Image>();
-        AnchorAyarla(bandObj.GetComponent<RectTransform>(), 0f, 0.88f, 1f, 1f);
+        AnchorAyarla(bandObj.GetComponent<RectTransform>(), 0.05f, 0.87f, 0.95f, 1.01f);
 
-        zorlukText = YaziOlustur("ZorlukText", bandObj.transform, "Seviye 1", 30, FontStyle.Bold, Color.white, TextAnchor.MiddleCenter, 18, 32);
-        TamKapla(zorlukText.rectTransform, 18f, 6f);
+        zorlukText = YaziOlustur("ZorlukText", bandObj.transform, "Seviye 1", 28, FontStyle.Bold, Color.white, TextAnchor.MiddleCenter, 16, 30);
+        TamKapla(zorlukText.rectTransform, 44f, 10f);
 
-        // Odul / Ceza bilgisi
-        odulText = YaziOlustur("OdulText", soruPanel.transform, "Doğru: +10 Puan | Yanlış: -5 Puan", 24, FontStyle.Bold, new Color(1f, 0.88f, 0.40f, 1f), TextAnchor.MiddleCenter, 16, 26);
-        AnchorAyarla(odulText.rectTransform, 0.04f, 0.79f, 0.96f, 0.86f);
+        // Yakalanan balik ikonu slotu + Odul / Ceza bilgisi
+        GameObject balikSlotObj = PanelOlustur("BalikSlot", soruPanel.transform, slotSprite != null ? Color.white : new Color(0.20f, 0.14f, 0.09f, 0.25f), slotSprite, 0.4f);
+        AnchorAyarla(balikSlotObj.GetComponent<RectTransform>(), 0.07f, 0.77f, 0.16f, 0.86f);
 
-        // Soru Metni
-        soruText = YaziOlustur("SoruText", soruPanel.transform, "Soru metni burada görünecek.", 32, FontStyle.Bold, Color.white, TextAnchor.MiddleCenter, 20, 34);
-        AnchorAyarla(soruText.rectTransform, 0.05f, 0.58f, 0.95f, 0.78f);
+        GameObject balikIkonObj = new GameObject("BalikIkon");
+        balikIkonObj.transform.SetParent(balikSlotObj.transform, false);
+        soruBalikIkonImage = balikIkonObj.AddComponent<Image>();
+        soruBalikIkonImage.preserveAspect = true;
+        soruBalikIkonImage.enabled = false;
+        TamKapla(soruBalikIkonImage.rectTransform, 8f, 8f);
 
-        // 4 Sik Butonu (Oransal dizilim, hic tasma veya bulaniklik olmaz)
-        float ustY = 0.55f;
+        odulText = YaziOlustur("OdulText", soruPanel.transform, "Doğru: +10 Puan | Yanlış: -5 Puan", 24, FontStyle.Bold, odulYaziRengi, TextAnchor.MiddleLeft, 15, 25);
+        AnchorAyarla(odulText.rectTransform, 0.18f, 0.77f, 0.93f, 0.86f);
+
+        // Soru Metni Kutusu (panel_inset.png)
+        GameObject soruKutuObj = PanelOlustur("SoruKutusu", soruPanel.transform, soruKutuSprite != null ? Color.white : new Color(0f, 0f, 0f, 0.15f), soruKutuSprite, 0.4f);
+        AnchorAyarla(soruKutuObj.GetComponent<RectTransform>(), 0.07f, 0.56f, 0.93f, 0.75f);
+
+        soruText = YaziOlustur("SoruText", soruKutuObj.transform, "Soru metni burada görünecek.", 30, FontStyle.Bold, koyuYaziRengi, TextAnchor.MiddleCenter, 18, 32);
+        TamKapla(soruText.rectTransform, 22f, 12f);
+
+        // 4 Sik Butonu (button_secondary_medium_normal.png)
+        float ustY = 0.53f;
         float yukseklik = 0.095f;
-        float bosluk = 0.02f;
+        float bosluk = 0.018f;
 
         for (int i = 0; i < 4; i++)
         {
@@ -639,14 +702,14 @@ public class soruSistemi : MonoBehaviour
             float maxY = ustY - i * (yukseklik + bosluk);
             float minY = maxY - yukseklik;
 
-            GameObject btnObj = PanelOlustur("Sik_" + i, soruPanel.transform, new Color(0.18f, 0.24f, 0.34f, 1f));
-            AnchorAyarla(btnObj.GetComponent<RectTransform>(), 0.06f, minY, 0.94f, maxY);
+            GameObject btnObj = PanelOlustur("Sik_" + i, soruPanel.transform, sikButonSprite != null ? Color.white : new Color(0.18f, 0.24f, 0.34f, 1f), sikButonSprite, 0.35f);
+            AnchorAyarla(btnObj.GetComponent<RectTransform>(), 0.07f, minY, 0.93f, maxY);
 
             Button btn = btnObj.AddComponent<Button>();
             btn.onClick.AddListener(() => SikSecildi(indeks));
 
-            Text btnYazi = YaziOlustur("Yazi", btnObj.transform, "Şık " + (i + 1), 28, FontStyle.Normal, Color.white, TextAnchor.MiddleLeft, 16, 30);
-            TamKapla(btnYazi.rectTransform, 24f, 6f);
+            Text btnYazi = YaziOlustur("Yazi", btnObj.transform, "Şık " + (i + 1), 26, FontStyle.Bold, koyuYaziRengi, TextAnchor.MiddleLeft, 15, 28);
+            TamKapla(btnYazi.rectTransform, 26f, 8f);
 
             sikButonlari[i] = btn;
             sikMetinleri[i] = btnYazi;
@@ -654,18 +717,24 @@ public class soruSistemi : MonoBehaviour
         }
 
         // Alt Sonuc Mesaji
-        sonucText = YaziOlustur("SonucText", soruPanel.transform, "", 26, FontStyle.Bold, Color.white, TextAnchor.MiddleCenter, 16, 28);
-        AnchorAyarla(sonucText.rectTransform, 0.05f, 0.02f, 0.95f, 0.09f);
+        sonucText = YaziOlustur("SonucText", soruPanel.transform, "", 25, FontStyle.Bold, koyuYaziRengi, TextAnchor.MiddleCenter, 15, 26);
+        AnchorAyarla(sonucText.rectTransform, 0.07f, 0.03f, 0.93f, 0.09f);
 
         soruPanel.SetActive(false);
     }
 
-    GameObject PanelOlustur(string ad, Transform ebeveyn, Color renk)
+    GameObject PanelOlustur(string ad, Transform ebeveyn, Color renk, Sprite sprite = null, float ppuCarpan = 1f)
     {
         GameObject obj = new GameObject(ad);
         obj.transform.SetParent(ebeveyn, false);
         Image img = obj.AddComponent<Image>();
+        img.sprite = sprite;
         img.color = renk;
+        if (sprite != null && sprite.border != Vector4.zero)
+        {
+            img.type = Image.Type.Sliced;
+            img.pixelsPerUnitMultiplier = ppuCarpan;
+        }
         return obj;
     }
 
