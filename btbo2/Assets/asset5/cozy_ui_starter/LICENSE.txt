@@ -1,8 +1,0 @@
-Coppercrumb Studio - Asset License
-Cozy UI Starter (free sample)
-
-- You may use and modify these assets in personal and commercial games and other projects.
-- You may distribute them only as part of such a project, not as loose asset files.
-- You may not resell or share the assets, modified or not, as an asset pack or inside one.
-- Credit is appreciated but not required.
-- Provided as is, without warranty.
